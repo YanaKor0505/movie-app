@@ -1,12 +1,24 @@
-import { MessageIcon, PhoneIcon } from "@/shared";
+import {
+  FEATURED_GENRES,
+  MessageIcon,
+  PhoneIcon,
+  RouteBuilder,
+} from "@/shared";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/app/providers";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
+  const { user, isLoading } = useAuth();
+
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        <Link className={styles.logo} to="/" aria-label="КиноДом — главная">
+        <Link
+          className={styles.logo}
+          to={RouteBuilder.main()}
+          aria-label="КиноДом — главная"
+        >
           <span>КИНО</span>
           <span className={styles.logoAccent}>ДОМ</span>
         </Link>
@@ -16,9 +28,11 @@ export const Footer = () => {
           aria-label="Дополнительная навигация"
         >
           <h3 className={styles.title}>Меню</h3>
-          <Link to="#">Фильмы</Link>
-          <Link to="#">Сериалы</Link>
-          <Link to="#">Подборки</Link>
+          <Link to={RouteBuilder.popularMovies()}>Фильмы</Link>
+          <Link to={RouteBuilder.popularTv()}>Сериалы</Link>
+          {!isLoading && user && (
+            <Link to={RouteBuilder.favorites()}>Избранное</Link>
+          )}
         </nav>
 
         <nav
@@ -26,12 +40,12 @@ export const Footer = () => {
           aria-label="Каталог фильмов по жанрам"
         >
           <h3 className={styles.title}>Кино и сериалы</h3>
-          <Link to="#">Весь каталог</Link>
-          <Link to="#">Комедии</Link>
-          <Link to="#">Драмы</Link>
-          <Link to="#">Фэнтези</Link>
-          <Link to="#">Триллеры</Link>
-          <Link to="#">Детективы</Link>
+          <Link to={RouteBuilder.main()}>Весь каталог</Link>
+          {FEATURED_GENRES.map(({ id, name }) => (
+            <Link key={id} to={`${RouteBuilder.main()}#genre-${id}`}>
+              {name}
+            </Link>
+          ))}
         </nav>
 
         <address className={styles.contacts}>

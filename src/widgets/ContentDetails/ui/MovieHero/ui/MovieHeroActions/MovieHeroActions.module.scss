@@ -1,0 +1,52 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.watchButton,
+.trailerButton,
+.favoriteButton {
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.watchButton {
+  color: #fff;
+  background-color: #e50914;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.trailerButton {
+  color: #fff;
+  background-color: #333;
+
+  &:hover:not(:disabled) {
+    background-color: #555;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.favoriteButton {
+  background-color: transparent;
+  border-color: #777;
+
+  &:hover {
+    background-color: #333;
+  }
+}

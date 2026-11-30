@@ -1,4 +1,6 @@
 .navbar {
+  position: relative;
+  z-index: 100;
   width: 100%;
   padding: 0 100px;
 }
@@ -41,6 +43,10 @@
       color: #fff;
     }
   }
+
+  .active {
+    color: #fff;
+  }
 }
 
 .actions {
@@ -50,26 +56,21 @@
   margin-left: auto;
 }
 
-.searchButton,
-.iconButton,
-.profileButton {
+.searchButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   color: rgba(255, 255, 255, 0.5);
   transition: color 0.3s ease;
-
-  &:hover {
-    color: #fff;
-  }
-}
-
-.searchButton {
   gap: 6px;
   font-family: inherit;
   font-weight: var(--font-weight-bold);
   line-height: 1;
+
+  &:hover {
+    color: #fff;
+  }
 }
 
 @media (max-width: 700px) {

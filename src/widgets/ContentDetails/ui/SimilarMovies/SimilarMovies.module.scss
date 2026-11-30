@@ -1,0 +1,21 @@
+.wrapper {
+  width: 100%;
+  padding: 40px 100px;
+  max-width: 1400px;
+}
+
+.title {
+  margin: 0 0 24px;
+  font: var(--font-l);
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 0 16px 32px;
+  }
+
+  .title {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+}

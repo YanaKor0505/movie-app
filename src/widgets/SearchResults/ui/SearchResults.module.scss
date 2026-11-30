@@ -1,0 +1,26 @@
+.messagePage {
+  width: 100%;
+  padding: 30px 100px 120px;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: var(--font-weight-bold);
+  line-height: 120%;
+
+  span {
+    color: var(--color-accent);
+  }
+}
+
+.message {
+  grid-column: 1 / -1;
+  margin-top: 30px;
+  font-size: 18px;
+  line-height: 140%;
+}
+
+.endMessage {
+  margin-top: 30px;
+  text-align: center;
+}

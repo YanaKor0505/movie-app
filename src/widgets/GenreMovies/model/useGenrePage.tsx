@@ -1,65 +1,48 @@
 import { moviesApi } from "@/entities";
+import { useInfiniteScroll } from "@/shared";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { useCallback, useRef } from "react";
 
 type Props = {
   genreId: number;
 };
 
 export const useGenrePage = ({ genreId }: Props) => {
-  const genresQuery = useQuery(moviesApi.getMovieGenresQueryOptions());
+  const genresQuery = useQuery(
+    moviesApi.getContentGenresQueryOptions({
+      contentType: "movie",
+    }),
+  );
 
-  const {
-    data: movies,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isPending,
-    isError,
-  } = useInfiniteQuery(
-    moviesApi.getMoviesByGenreInfiniteQueryOptions({
+  const moviesQuery = useInfiniteQuery(
+    moviesApi.getContentByGenreInfiniteQueryOptions({
+      contentType: "movie",
       genreId,
     }),
   );
 
+  const {
+    isError,
+    isPending,
+    data: movies,
+    fetchNextPage,
+    isFetchingNextPage,
+  } = moviesQuery;
+
   const genre = genresQuery.data?.find((item) => item.id === genreId);
 
-  const cursorRef = useIntersection(() => {
-    fetchNextPage();
+  const { cursorRef } = useInfiniteScroll({
+    onLoadMore: () => {
+      fetchNextPage();
+    },
   });
 
   return {
     genre,
     movies,
-    genresQuery,
+    isError,
     cursorRef,
     isPending,
-    isError,
-    hasNextPage,
+    genresQuery,
     isFetchingNextPage,
   };
 };
-
-export function useIntersection(onIntersect: () => void) {
-  const unsubscribe = useRef(() => {});
-
-  return useCallback(
-    (el: HTMLDivElement | null) => {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((intersection) => {
-          if (intersection.isIntersecting) {
-            onIntersect();
-          }
-        });
-      });
-
-      if (el) {
-        observer.observe(el);
-        unsubscribe.current = () => observer.disconnect();
-      } else {
-        unsubscribe.current();
-      }
-    },
-    [onIntersect],
-  );
-}

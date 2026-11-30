@@ -15,4 +15,20 @@
   --font-line-l: 32px;
   --font-l: var(--font-weight-bold) var(--font-size-l) / var(--font-line-l)
     var(--font-family-main);
+
+  --color-accent: #ed0a32;
+  --background-hero:
+    radial-gradient(
+      ellipse at 15% 35%,
+      rgba(100, 15, 65, 0.35),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 65%,
+      rgba(55, 35, 130, 0.35),
+      transparent 45%
+    ),
+    #141025;
+
+  $color-rating: #f5c518;
 }

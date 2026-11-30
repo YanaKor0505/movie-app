@@ -1,0 +1,27 @@
+.title {
+  margin: 0 0 12px;
+  font-size: 36px;
+}
+
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.rating {
+  color: #ed0a32;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 28px;
+  }
+
+  .metadata {
+    gap: 8px;
+  }
+}

@@ -1,1 +1,1 @@
-export * from "./useMoviesSearch";
+export * from "./useMovieSearchPreview";

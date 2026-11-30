@@ -1,0 +1,56 @@
+.wrapper {
+  margin-top: 50px;
+  padding: 0 100px;
+  max-width: 1400px;
+}
+
+.title {
+  margin-bottom: 24px;
+}
+
+.seasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.seasonButton {
+  padding: 12px 22px;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    border-color: #f50046;
+  }
+}
+
+.active {
+  background-color: #f50046;
+  border-color: #f50046;
+  color: #fff;
+}
+
+.episodesTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+
+  span {
+    color: #999;
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+.episodes {
+  min-width: 0;
+}

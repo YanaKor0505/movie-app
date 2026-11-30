@@ -3,7 +3,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 
 export function useMoviesPopularList() {
   const {
-    data,
+    data: movieListPopular,
     error,
     isPending,
     isFetchingNextPage,
@@ -13,14 +13,12 @@ export function useMoviesPopularList() {
     ...moviesApi.getPopularMoviesInfiniteQueryOptions(),
   });
 
-  const moviesListPopular = data?.pages.flatMap((page) => page.results);
-
   return {
-    moviesListPopular,
     error,
     isPending,
-    isFetchingNextPage,
     hasNextPage,
     fetchNextPage,
+    movieListPopular,
+    isFetchingNextPage,
   };
 }

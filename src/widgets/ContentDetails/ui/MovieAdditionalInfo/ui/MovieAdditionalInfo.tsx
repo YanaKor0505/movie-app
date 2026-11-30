@@ -1,0 +1,43 @@
+import type {
+  ContentCreditsDto,
+  ContentDetailDto,
+  MovieRatingsDto,
+} from "@/entities";
+import { useMovieAdditionalInfo } from "../model";
+import styles from "./MovieAdditionalInfo.module.scss";
+
+type Props = {
+  content: ContentDetailDto;
+  contentType: "movie" | "tv";
+  credits?: ContentCreditsDto;
+  ratings?: MovieRatingsDto;
+};
+
+export const MovieAdditionalInfo = ({
+  content,
+  contentType,
+  credits,
+  ratings,
+}: Props) => {
+  const { info } = useMovieAdditionalInfo({
+    content,
+    contentType,
+    credits,
+    ratings,
+  });
+
+  return (
+    <aside className={styles.additionalInfo}>
+      <dl className={styles.list}>
+        {info
+          .filter((item) => item.value)
+          .map(({ label, value }) => (
+            <div className={styles.item} key={label}>
+              <dt className={styles.label}>{label}</dt>
+              <dd className={styles.value}>{value}</dd>
+            </div>
+          ))}
+      </dl>
+    </aside>
+  );
+};

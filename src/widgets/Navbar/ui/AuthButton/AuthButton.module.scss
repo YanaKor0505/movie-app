@@ -1,0 +1,75 @@
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #f50046;
+  color: #fff;
+
+  svg {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.userName {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.iconButton,
+.loginButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #f50046;
+  }
+
+  svg {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.loginButton {
+  gap: 10px;
+  font: inherit;
+  font-size: 14px;
+
+  svg {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.error {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  max-width: 250px;
+  margin: 8px 0 0;
+  color: #ff8298;
+  font-size: 12px;
+}

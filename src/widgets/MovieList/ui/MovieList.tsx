@@ -1,25 +1,25 @@
 import { Link } from "react-router-dom";
-import { MovieSlider } from "../../MovieSlider";
 import { useMoviesPopularList } from "../model";
-import { Loader } from "@/shared";
+import { QueryState, RouteBuilder } from "@/shared";
+import { MovieSlider } from "./MovieSlider";
 import styles from "./MovieList.module.scss";
 
-export function MovieList() {
+export const MovieList = () => {
   const {
-    moviesListPopular,
     error,
     isPending,
-    isFetchingNextPage,
     hasNextPage,
     fetchNextPage,
+    movieListPopular,
+    isFetchingNextPage,
   } = useMoviesPopularList();
 
   if (isPending) {
-    return <Loader size={70} />;
+    return <QueryState status="loading" minHeight={300} loaderSize={70} />;
   }
 
   if (error) {
-    return <div>Что-то пошло не так</div>;
+    return <QueryState status="error" message="Что-то пошло не так" />;
   }
 
   return (
@@ -32,20 +32,18 @@ export function MovieList() {
           Ежедневно пополняемая библиотека с лучшими фильмами и сериалами — в
           дубляже и оригинале. Целый месяц бесплатно!
         </p>
-        <Link className={styles.btn} to={"#"}>
+        <Link className={styles.btn} to={RouteBuilder.popularMovies()}>
           Смотреть бесплатно
         </Link>
       </div>
 
-      {moviesListPopular?.length ? (
+      {movieListPopular?.length ? (
         <div className={styles.slider}>
           <MovieSlider
-            moviesFilter={moviesListPopular}
-            onReachEnd={() => {
-              if (hasNextPage && !isFetchingNextPage) {
-                fetchNextPage();
-              }
-            }}
+            hasNextPage={hasNextPage}
+            movies={movieListPopular}
+            fetchNextPage={fetchNextPage}
+            isFetchingNextPage={isFetchingNextPage}
           />
         </div>
       ) : (
@@ -53,4 +51,4 @@ export function MovieList() {
       )}
     </div>
   );
-}
+};

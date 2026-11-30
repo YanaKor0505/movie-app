@@ -1,10 +1,10 @@
-import { MovieDetails } from "@/entities";
+import { ContentDetails } from "@/widgets";
 import { useParams } from "react-router-dom";
 
 function MovieDetailPage() {
   const { movieId } = useParams();
 
-  return <MovieDetails movieId={Number(movieId)} />;
+  return <ContentDetails contentId={Number(movieId)} contentType="movie" />;
 }
 
 export default MovieDetailPage;

@@ -1,0 +1,66 @@
+.card {
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: #202020;
+
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.imageWrapper {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #303030;
+}
+
+.episodeNumber {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 12px;
+}
+
+.info {
+  padding: 14px;
+}
+
+.title {
+  margin-bottom: 10px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  color: #999;
+  font-size: 12px;
+}
+
+.rating {
+  color: #f5c518;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}

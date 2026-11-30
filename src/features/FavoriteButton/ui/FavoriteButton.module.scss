@@ -1,6 +1,40 @@
-.favoriteBtn {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  background-color: transparent;
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 50%;
+
+  background-color: rgb(20 20 20 / 75%);
+  color: #fff;
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    background-color: #fff;
+    color: #f50046;
+    transform: scale(1.08);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+}
+
+.active {
+  color: #f50046;
+
+  &:hover {
+    color: #ff386d;
+  }
 }

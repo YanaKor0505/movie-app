@@ -1,1 +1,3 @@
-export * from "./movie";
+export * from "./movies";
+export * from "./users";
+export * from "./favorites";
