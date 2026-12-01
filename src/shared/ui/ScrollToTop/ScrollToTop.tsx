@@ -28,9 +28,9 @@ export const ScrollToTop = () => {
 
   return (
     <button
-      className={styles.button}
       type="button"
       onClick={handleClick}
+      className={styles.button}
       aria-label="Вернуться наверх"
     >
       <ArrowUp />

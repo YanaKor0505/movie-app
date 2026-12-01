@@ -31,7 +31,7 @@ export const GenreMovies = ({ genreId }: Props) => {
 
   return (
     <CatalogLayout
-      title={genre.name}
+      title={genre.name.toUpperCase()}
       cursorRef={cursorRef}
       isFetchingNextPage={isFetchingNextPage}
     >

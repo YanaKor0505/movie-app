@@ -42,6 +42,8 @@ export const ContentDetails = ({ contentId, contentType }: Props) => {
     );
   }
 
+  const contentTitle = "title" in content ? content.title : content.name;
+
   return (
     <div className={styles.wrapper}>
       <MovieHero content={content} trailerKey={trailer?.key} />
@@ -69,6 +71,7 @@ export const ContentDetails = ({ contentId, contentType }: Props) => {
       <SimilarMovies
         content={similarContent ?? []}
         hasNextPage={hasNextSimilarPage}
+        contentTitle={contentTitle}
         onLoadMore={fetchNextSimilarPage}
         isFetchingNextPage={isFetchingNextSimilarPage}
       />

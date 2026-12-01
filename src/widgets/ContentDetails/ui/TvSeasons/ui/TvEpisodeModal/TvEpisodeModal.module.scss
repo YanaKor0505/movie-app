@@ -6,8 +6,8 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
   border-radius: 12px;
-  background: #202020;
-  color: #fff;
+  background: var(--color-background-secondary);
+  color: var(--color-white);
 
   &::-webkit-scrollbar {
     display: none;
@@ -17,7 +17,7 @@
 .imageWrapper {
   width: 100%;
   height: clamp(180px, 42vh, 360px);
-  background: #303030;
+  background: var(--color-background-muted);
 }
 
 .content {
@@ -33,11 +33,11 @@
 
 .episodeNumber {
   margin-bottom: 8px;
-  color: #aaa;
+  color: var(--color-gray-400);
 }
 
 .title {
-  font: var(--font-l);
+  font: var(--font-l-medium);
 }
 
 .rating {
@@ -46,17 +46,17 @@
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
-  color: #f5c518;
-  font: var(--font-l);
+  color: var(--color-rating);
+  font: var(---font-l-medium);
 
   span {
     font-size: 16px;
   }
 
   small {
-    color: #999;
+    color: var(--color-gray-400);
     font-size: 11px;
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
   }
 }
 
@@ -65,7 +65,7 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 18px;
-  color: #aaa;
+  color: var(--color-gray-400);
   font-size: 14px;
 }
 
@@ -78,8 +78,9 @@
   }
 
   p {
-    color: #bbb;
+    color: var(--color-white-50);
     font-size: 15px;
+    font-weight: var(--font-weight-regular);
     line-height: 1.7;
   }
 }

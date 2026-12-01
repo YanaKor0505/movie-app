@@ -5,17 +5,17 @@ import styles from "./CatalogLayout.module.scss";
 type Props = {
   title: ReactNode;
   children: ReactNode;
+  footer?: ReactNode;
   cursorRef?: Ref<HTMLDivElement>;
   isFetchingNextPage?: boolean;
-  footer?: ReactNode;
 };
 
 export const CatalogLayout = ({
   title,
   children,
+  footer,
   cursorRef,
   isFetchingNextPage,
-  footer,
 }: Props) => {
   return (
     <div className={styles.wrapper}>

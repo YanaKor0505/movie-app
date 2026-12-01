@@ -1,6 +1,6 @@
 .review {
   padding-bottom: 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--color-white-15);
 }
 
 .author {
@@ -26,10 +26,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  background-color: #51436e;
-  font-size: 18px;
-  font-weight: 600;
+  color: var(--color-white);
+  background-color: var(--color-background-empty);
 }
 
 .authorInfo {
@@ -39,28 +37,28 @@
 }
 
 .authorName {
-  font-size: 14px;
-  font-weight: 600;
+  font: var(--font-m-medium-relaxed);
 }
 
 .date {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 12px;
+  color: var(--color-white-50);
+  font-size: 14px;
+  line-height: 140%;
+  font-weight: var(--font-weight-regular);
 }
 
 .rating {
   margin-left: auto;
-  color: #f5c518;
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--color-rating);
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
   white-space: nowrap;
 }
 
 .content {
   margin: 0;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 14px;
-  line-height: 1.7;
+  color: var(--color-white-50);
+  font: var(--font-m-regular-relaxed);
   white-space: pre-line;
 }
 
@@ -73,15 +71,11 @@
 
 .expandButton {
   margin-top: 10px;
-  padding: 0;
-  color: #d94a70;
-  background: none;
-  border: 0;
+  color: var(--color-accent-pink);
   font: inherit;
   font-size: 13px;
-  cursor: pointer;
 
   &:hover {
-    color: #ff789c;
+    color: var(--color-error);
   }
 }

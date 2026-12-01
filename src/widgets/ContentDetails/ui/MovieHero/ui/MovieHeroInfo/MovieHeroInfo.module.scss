@@ -1,6 +1,8 @@
 .title {
   margin: 0 0 12px;
-  font-size: 36px;
+  font-size: 72px;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-m);
 }
 
 .metadata {
@@ -8,12 +10,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--color-white);
+  font-weight: var(--font-weight-regular);
 }
 
 .rating {
-  color: #ed0a32;
-  font-weight: 700;
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
 }
 
 @media (max-width: 768px) {

@@ -11,20 +11,18 @@
   min-height: 85px;
   max-width: 1400px;
   margin: 0 auto;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--color-white-15);
 }
 
 .logo {
   display: inline-flex;
   flex-shrink: 0;
-  color: #fff;
-  font-size: 32px;
-  font-weight: var(--font-weight-bold);
-  line-height: 1;
+  color: var(--color-white);
+  font: var(--font-xxl);
 }
 
 .logoAccent {
-  color: #ff1744;
+  color: var(--color-accent);
 }
 
 .navigation {
@@ -34,18 +32,16 @@
   margin-left: 60px;
 
   a {
-    color: rgba(255, 255, 255, 0.55);
-    font-weight: var(--font-weight-medium);
-    line-height: 1;
+    color: var(--color-white-50);
     transition: color 0.2s ease;
 
     &:hover {
-      color: #fff;
+      color: var(--color-white);
     }
   }
 
   .active {
-    color: #fff;
+    color: var(--color-white);
   }
 }
 
@@ -60,16 +56,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-white-50);
   transition: color 0.3s ease;
   gap: 6px;
-  font-family: inherit;
-  font-weight: var(--font-weight-bold);
-  line-height: 1;
+  font: var(--font-m);
 
   &:hover {
-    color: #fff;
+    color: var(--color-white);
   }
 }
 

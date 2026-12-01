@@ -2,8 +2,8 @@
   position: relative;
   min-height: 500px;
   overflow: visible;
-  background-color: #100d1b;
-  color: #fff;
+  background-color: var(--background-hero);
+  color: var(--color-white);
 }
 
 .overlay {

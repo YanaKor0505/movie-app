@@ -5,6 +5,7 @@ import styles from "./SimilarMovies.module.scss";
 type Props = {
   content: ContentDto[];
   hasNextPage: boolean;
+  contentTitle: string;
   onLoadMore: () => void;
   isFetchingNextPage: boolean;
 };
@@ -12,6 +13,7 @@ type Props = {
 export const SimilarMovies = ({
   content,
   hasNextPage,
+  contentTitle,
   onLoadMore,
   isFetchingNextPage,
 }: Props) => {
@@ -26,7 +28,7 @@ export const SimilarMovies = ({
 
   return (
     <div className={styles.wrapper}>
-      <h2 className={styles.title}>Похожие фильмы и сериалы</h2>
+      <h2 className={styles.title}>Если вам понравился "{contentTitle}"</h2>
 
       <Slider
         items={content}

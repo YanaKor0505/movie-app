@@ -8,11 +8,11 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 24px;
-  font-size: 22px;
+  font: var(--font-xxl);
 }
 
 .count {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-white-50);
   font-size: 16px;
   font-weight: 400;
 }
@@ -24,23 +24,22 @@
 }
 
 .empty {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-white-50);
   font-size: 14px;
 }
 
 .loadMoreButton,
 .hideButton {
   margin-top: 24px;
-  padding: 10px 18px;
-  color: #fff;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 5px;
-  font: inherit;
-  cursor: pointer;
+  padding: 18px 24px;
+  color: var(--color-white);
+  border: 1px solid var(--color-white);
+  border-radius: 10px;
+  font: var(--font-m-regular);
+  transition: background-color 0.2s;
 
   &:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--color-white-10);
   }
 
   &:disabled {

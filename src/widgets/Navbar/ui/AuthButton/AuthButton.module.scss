@@ -19,18 +19,16 @@
   height: 42px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: #f50046;
-  color: #fff;
+  background: var(--color-accent-red);
+  color: var(--color-white);
 
   svg {
     width: 42px;
     height: 42px;
   }
 }
-
-.userName {
+s .userName {
   font-size: 14px;
-  font-weight: var(--font-weight-medium);
 }
 
 .iconButton,
@@ -38,12 +36,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-white-50);
   transition: color 0.2s ease;
 
   &:hover {
-    color: #f50046;
+    color: var(--color-accent-red);
   }
 
   svg {
@@ -70,6 +67,6 @@
   width: max-content;
   max-width: 250px;
   margin: 8px 0 0;
-  color: #ff8298;
+  color: var(--color-error);
   font-size: 12px;
 }

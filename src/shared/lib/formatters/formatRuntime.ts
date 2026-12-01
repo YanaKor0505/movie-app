@@ -1,5 +1,5 @@
 export const formatRuntime = (minutes: number | null) => {
-  if (!minutes) return null;
+  if (minutes == null) return null;
 
   const hours = Math.floor(minutes / 60);
   const remainingMinutes = minutes % 60;

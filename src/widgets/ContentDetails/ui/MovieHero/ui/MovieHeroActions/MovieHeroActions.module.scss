@@ -12,15 +12,14 @@
   border: 1px solid transparent;
   border-radius: 6px;
   font: inherit;
-  cursor: pointer;
   transition:
     background-color 0.2s ease,
     opacity 0.2s ease;
 }
 
 .watchButton {
-  color: #fff;
-  background-color: #e50914;
+  color: var(--color-white);
+  background-color: var(--color-accent);
 
   &:disabled {
     opacity: 0.5;
@@ -29,11 +28,11 @@
 }
 
 .trailerButton {
-  color: #fff;
-  background-color: #333;
+  color: var(--color-white);
+  background-color: var(--color-background-tertiary);
 
   &:hover:not(:disabled) {
-    background-color: #555;
+    background-color: var(--color-gray-600);
   }
 
   &:disabled {
@@ -44,9 +43,9 @@
 
 .favoriteButton {
   background-color: transparent;
-  border-color: #777;
+  border-color: var(--color-border);
 
   &:hover {
-    background-color: #333;
+    background-color: var(--color-background-tertiary);
   }
 }

@@ -1,75 +1,132 @@
-# React + TypeScript + Vite
+# КИНОДОМ — Movie App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Веб-приложение для поиска фильмов и сериалов, просмотра подробной информации о них и создания персонального списка избранного.
 
-Currently, two official plugins are available:
+**Демо:** https://movie-app-pearl-gamma.vercel.app/  
+**Репозиторий:** https://github.com/YanaKor0505/movie-app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Возможности
 
-## React Compiler
+- Главная страница с подборкой популярных фильмов.
+- Каталог фильмов с разделением по жанрам.
+- Поиск фильмов и сериалов.
+- Страницы с подробной информацией о фильмах и сериалах.
+- Информация об актёрском составе и съёмочной группе.
+- Просмотр трейлеров.
+- Рецензии пользователей.
+- Подборка похожих фильмов и сериалов.
+- Информация о сезонах и сериях сериалов.
+- Отображение рейтингов TMDB, IMDb и Кинопоиска.
+- Регистрация и авторизация пользователей.
+- Добавление и удаление фильмов и сериалов из избранного.
+- Сохранение избранного в Supabase.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Технологии
 
-## Expanding the ESLint configuration
+- **React 19** — библиотека для создания пользовательского интерфейса.
+- **TypeScript** — статическая типизация.
+- **Vite** — инструмент сборки и разработки.
+- **React Router** — маршрутизация.
+- **TanStack Query** — работа с серверными данными и кэшированием запросов.
+- **SCSS Modules** — стилизация компонентов.
+- **Supabase** — авторизация и хранение избранного.
+- **TMDB API** — получение информации о фильмах и сериалах.
+- **Kinopoisk.dev API** — получение рейтинга Кинопоиска.
+- **Swiper** — слайдеры.
+- **Lucide React** — иконки.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Архитектура проекта
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+В проекте используется подход, основанный на Feature-Sliced Design (FSD).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Основной код приложения находится в директории `src`:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── app/         # Инициализация приложения, провайдеры, маршрутизация
+├── entities/    # Бизнес-сущности
+├── features/    # Пользовательские действия и функции
+├── pages/       # Страницы приложения
+├── shared/      # Общие компоненты, утилиты и настройки
+└── widgets/     # Самостоятельные составные блоки интерфейса
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Используемые API
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### TMDB API
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Основной источник информации о фильмах и сериалах:
 
+- Популярные фильмы и сериалы.
+- Жанры и каталоги.
+- Поиск.
+- Подробная информация.
+- Актёрский состав.
+- Трейлеры.
+- Рецензии.
+- Похожие фильмы и сериалы.
+
+Документация: https://developer.themoviedb.org/docs
+
+### Kinopoisk.dev API
+
+Используется для получения рейтинга Кинопоиска.
+
+Документация: https://kinopoisk.dev/
+
+Запросы к Kinopoisk.dev выполняются через серверную функцию Vercel. API-ключ хранится в переменных окружения и не передаётся в клиентский код.
+
+## Переменные окружения
+
+Для работы приложения используются следующие переменные окружения:
+
+**Клиентские переменные:**
+
+```env
+VITE_TMDB_TOKEN=your_tmdb_token
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 ```
+
+**Серверная переменная:**
+
+```env
+KINOPOISK_API_KEY=your_kinopoisk_api_key
+```
+
+Получить ключи можно на официальных сайтах:
+
+- TMDB: https://www.themoviedb.org/
+- Supabase: https://supabase.com/
+- Kinopoisk.dev: https://kinopoisk.dev/
+
+Файлы с переменными окружения не должны попадать в репозиторий.
+
+## Сборка и проверка проекта
+
+Для сборки production-версии используется команда:
+
+```bash
+npm run build
+```
+
+Для проверки кода линтером:
+
+```bash
+npm run lint
+```
+
+## Деплой
+
+Проект размещён на Vercel:
+
+https://movie-app-pearl-gamma.vercel.app/
+
+При деплое необходимо настроить переменные окружения в настройках проекта Vercel.
+
+## Дополнительная информация
+
+- Интерфейс адаптирован под разные размеры экранов частично.
+- Для загрузки страниц используется React.lazy и Suspense.
+- Для работы с серверными данными применяется TanStack Query.
+- Авторизация и пользовательское избранное реализованы с использованием Supabase.

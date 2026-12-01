@@ -10,21 +10,19 @@
   min-height: 400px;
   max-width: 1400px;
   margin: 0 auto;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--color-white-15);
   padding-top: 50px;
 }
 
 .logo {
   display: inline-flex;
   flex-shrink: 0;
-  color: #fff;
-  font-size: 32px;
-  font-weight: var(--font-weight-bold);
-  line-height: 1;
+  color: var(--color-white);
+  font: var(--font-xxl);
 }
 
 .logoAccent {
-  color: #ff1744;
+  color: var(--color-accent);
 }
 
 .navigation,
@@ -33,11 +31,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 15px;
-  line-height: 1;
 
   a {
     opacity: 35%;
-    font-weight: var(--font-weight-medium);
+    font: var(--font-m-regular);
     transition: opacity 0.3s ease;
 
     &:hover {
@@ -47,17 +44,17 @@
 }
 
 .title {
-  font-weight: var(--font-weight-medium);
-  line-height: 1;
+  font: var(--font-m);
 }
 
 .copyright {
   opacity: 20%;
-  line-height: 1;
+  font-weight: var(--font-weight-regular);
 }
 
 .contacts {
   font-style: normal;
+
   a {
     display: flex;
     align-items: center;

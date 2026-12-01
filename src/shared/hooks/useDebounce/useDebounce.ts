@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export function useDebounce(value: string, delay: number = 300): string {
+export function useDebounce<T>(value: T, delay: number = 300): T {
   const [debouncedValue, setDbouncedValue] = useState(value);
 
   useEffect(() => {

@@ -5,6 +5,7 @@ import type {
 } from "@/entities";
 import { useMovieAdditionalInfo } from "../model";
 import styles from "./MovieAdditionalInfo.module.scss";
+import clsx from "clsx";
 
 type Props = {
   content: ContentDetailDto;
@@ -34,7 +35,13 @@ export const MovieAdditionalInfo = ({
           .map(({ label, value }) => (
             <div className={styles.item} key={label}>
               <dt className={styles.label}>{label}</dt>
-              <dd className={styles.value}>{value}</dd>
+              <dd
+                className={clsx(styles.value, {
+                  [styles.rating]: label.includes("Рейтинг"),
+                })}
+              >
+                {value}
+              </dd>
             </div>
           ))}
       </dl>

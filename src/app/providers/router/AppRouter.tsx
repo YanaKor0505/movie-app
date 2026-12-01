@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
-import { QueryState, routeConfig } from "@/shared";
+import { QueryState } from "@/shared";
+import { routeConfig } from "./routeConfig";
 
 export function AppRouter() {
   return (
