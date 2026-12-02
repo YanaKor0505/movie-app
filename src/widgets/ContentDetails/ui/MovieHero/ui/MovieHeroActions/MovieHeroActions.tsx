@@ -8,15 +8,15 @@ import styles from "./MovieHeroActions.module.scss";
 type Props = {
   title: string;
   isMovie: boolean;
-  trailerKey?: string;
   content: ContentDetailDto;
+  trailerKey?: string;
 };
 
 export const MovieHeroActions = ({
   title,
   isMovie,
-  trailerKey,
   content,
+  trailerKey,
 }: Props) => {
   const [isTrailerOpen, setIsTrailerOpen] = useState(false);
   const { user, isLoading } = useAuth();

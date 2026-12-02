@@ -9,13 +9,13 @@
   font: var(--font-xxl);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
   .wrapper {
-    padding: 0 16px 32px;
+    padding: 40px 40px 0 40px;
   }
 
   .title {
-    font-size: 20px;
+    font-size: 24px;
     margin-bottom: 16px;
   }
 }

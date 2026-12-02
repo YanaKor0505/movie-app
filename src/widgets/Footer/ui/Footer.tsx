@@ -23,30 +23,32 @@ export const Footer = () => {
           <span className={styles.logoAccent}>ДОМ</span>
         </Link>
 
-        <nav
-          className={styles.navigation}
-          aria-label="Дополнительная навигация"
-        >
-          <h3 className={styles.title}>Меню</h3>
-          <Link to={RouteBuilder.popularMovies()}>Фильмы</Link>
-          <Link to={RouteBuilder.popularTv()}>Сериалы</Link>
-          {!isLoading && user && (
-            <Link to={RouteBuilder.favorites()}>Избранное</Link>
-          )}
-        </nav>
+        <div className={styles.navBlock}>
+          <nav
+            className={styles.navigation}
+            aria-label="Дополнительная навигация"
+          >
+            <h3 className={styles.title}>Меню</h3>
+            <Link to={RouteBuilder.popularMovies()}>Фильмы</Link>
+            <Link to={RouteBuilder.popularTv()}>Сериалы</Link>
+            {!isLoading && user && (
+              <Link to={RouteBuilder.favorites()}>Избранное</Link>
+            )}
+          </nav>
 
-        <nav
-          className={styles.navigation}
-          aria-label="Каталог фильмов по жанрам"
-        >
-          <h3 className={styles.title}>Кино и сериалы</h3>
-          <Link to={RouteBuilder.main()}>Весь каталог</Link>
-          {FEATURED_GENRES.map(({ id, name }) => (
-            <Link key={id} to={`${RouteBuilder.main()}#genre-${id}`}>
-              {name}
-            </Link>
-          ))}
-        </nav>
+          <nav
+            className={styles.navigation}
+            aria-label="Каталог фильмов по жанрам"
+          >
+            <h3 className={styles.title}>Кино и сериалы</h3>
+            <Link to={RouteBuilder.main()}>Весь каталог</Link>
+            {FEATURED_GENRES.map(({ id, name }) => (
+              <Link key={id} to={`${RouteBuilder.main()}#genre-${id}`}>
+                {name}
+              </Link>
+            ))}
+          </nav>
+        </div>
 
         <address className={styles.contacts}>
           <h3 className={styles.title}>Техническая поддержка</h3>

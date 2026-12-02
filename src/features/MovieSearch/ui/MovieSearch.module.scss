@@ -6,8 +6,8 @@
 .inputWrapper {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 350px;
+  width: 250px;
+  min-width: 0;
   max-height: 40px;
   animation: search-expand 0.25s ease;
 
@@ -86,7 +86,7 @@ input[type="search"]::-ms-reveal {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 40px;
 }
 
 .resultsHeading {
@@ -118,7 +118,7 @@ input[type="search"]::-ms-reveal {
 
 .movieGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
@@ -128,12 +128,12 @@ input[type="search"]::-ms-reveal {
 
 @keyframes search-expand {
   from {
-    width: 110px;
+    width: 70px;
     opacity: 0;
   }
 
   to {
-    width: 350px;
+    width: 250px;
     opacity: 1;
   }
 }
@@ -152,7 +152,7 @@ input[type="search"]::-ms-reveal {
 
 @media (max-width: 700px) {
   .inputWrapper {
-    min-width: 240px;
+    width: 220px;
   }
 
   .backdrop {
@@ -170,14 +170,26 @@ input[type="search"]::-ms-reveal {
   }
 
   .movieGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     column-gap: 16px;
+  }
+
+  @keyframes search-expand {
+    from {
+      width: 60px;
+      opacity: 0;
+    }
+
+    to {
+      width: 220px;
+      opacity: 1;
+    }
   }
 }
 
 @media (max-width: 480px) {
   .inputWrapper {
-    min-width: 190px;
+    width: 190px;
   }
 
   .movieGrid {
@@ -187,5 +199,35 @@ input[type="search"]::-ms-reveal {
   .resultsHeading h2,
   .allResults {
     font-size: 19px;
+  }
+
+  @keyframes search-expand {
+    from {
+      width: 50px;
+      opacity: 0;
+    }
+
+    to {
+      width: 190px;
+      opacity: 1;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .inputWrapper {
+    width: 150px;
+  }
+
+  @keyframes search-expand {
+    from {
+      width: 50px;
+      opacity: 0;
+    }
+
+    to {
+      width: 150px;
+      opacity: 1;
+    }
   }
 }

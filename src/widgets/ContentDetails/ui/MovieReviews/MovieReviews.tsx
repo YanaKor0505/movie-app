@@ -51,26 +51,28 @@ export const MovieReviews = ({
         <p className={styles.empty}>Пока нет рецензий на этот фильм.</p>
       )}
 
-      {(visibleCount < reviews.length || hasNextPage) && (
-        <button
-          type="button"
-          onClick={handleShowMore}
-          disabled={isFetchingNextPage}
-          className={styles.loadMoreButton}
-        >
-          {isFetchingNextPage ? "Загрузка..." : "Показать ещё"}
-        </button>
-      )}
+      <div className={styles.btnContainer}>
+        {(visibleCount < reviews.length || hasNextPage) && (
+          <button
+            type="button"
+            onClick={handleShowMore}
+            disabled={isFetchingNextPage}
+            className={styles.loadMoreButton}
+          >
+            {isFetchingNextPage ? "Загрузка..." : "Показать ещё"}
+          </button>
+        )}
 
-      {visibleCount > 3 && (
-        <button
-          type="button"
-          className={styles.hideButton}
-          onClick={() => setVisibleCount(3)}
-        >
-          Скрыть
-        </button>
-      )}
+        {visibleCount > 3 && (
+          <button
+            type="button"
+            className={styles.hideButton}
+            onClick={() => setVisibleCount(3)}
+          >
+            Скрыть
+          </button>
+        )}
+      </div>
     </div>
   );
 };

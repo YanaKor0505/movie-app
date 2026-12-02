@@ -1,5 +1,10 @@
 import { MovieCard, type MovieGenreDto } from "@/entities";
-import { RouteBuilder, Slider, useSliderPagination } from "@/shared";
+import {
+  Slider,
+  RouteBuilder,
+  useSliderPagination,
+  capitalizeFirstLetter,
+} from "@/shared";
 import { Link } from "react-router-dom";
 import { useMoviesByGenre } from "../../model";
 import styles from "./GenreSection.module.scss";
@@ -34,13 +39,19 @@ export const GenreSection = ({ title, genreId, genres }: Props) => {
   return (
     <div className={styles.wrapper} id={`genre-${genreId}`}>
       <Link to={RouteBuilder.genre(genreId)} className={styles.title}>
-        {title}
+        {capitalizeFirstLetter(title)}
       </Link>
 
       <Slider
         items={movies}
         getKey={(movie) => movie.id}
         slidesPerView={4}
+        breakpoints={{
+          0: { slidesPerView: 1 },
+          560: { slidesPerView: 2 },
+          760: { slidesPerView: 3 },
+          1000: { slidesPerView: 4 },
+        }}
         spaceBetween={20}
         onSlideChange={handleSlideChange}
         renderSlide={(movie) => {

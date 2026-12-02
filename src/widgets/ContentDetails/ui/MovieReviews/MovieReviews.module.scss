@@ -28,6 +28,11 @@
   font-size: 14px;
 }
 
+.btnContainer {
+  display: flex;
+  gap: 24px;
+}
+
 .loadMoreButton,
 .hideButton {
   margin-top: 24px;
@@ -46,8 +51,4 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
-}
-
-.hideButton {
-  margin-left: 20px;
 }

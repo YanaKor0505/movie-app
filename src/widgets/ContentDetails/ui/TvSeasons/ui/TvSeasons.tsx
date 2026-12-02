@@ -67,6 +67,12 @@ export const TvSeasons = ({ content }: Props) => {
             getKey={(episode) => episode.id}
             slidesPerView={4}
             spaceBetween={20}
+            breakpoints={{
+              0: { slidesPerView: 1 },
+              560: { slidesPerView: 2 },
+              760: { slidesPerView: 3 },
+              1000: { slidesPerView: 4 },
+            }}
             renderSlide={(episode) => (
               <TvEpisodeCard
                 episode={episode}

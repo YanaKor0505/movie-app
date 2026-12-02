@@ -35,6 +35,12 @@ export const SimilarMovies = ({
         getKey={(item) => item.id}
         slidesPerView={4}
         spaceBetween={20}
+        breakpoints={{
+          0: { slidesPerView: 1 },
+          560: { slidesPerView: 2 },
+          760: { slidesPerView: 3 },
+          1000: { slidesPerView: 4 },
+        }}
         renderSlide={(item) => <MovieCard movie={item} variant="catalog" />}
         onSlideChange={handleSlideChange}
       />

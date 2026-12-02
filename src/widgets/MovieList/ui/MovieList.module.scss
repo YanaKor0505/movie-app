@@ -4,7 +4,6 @@
   align-items: center;
   min-height: 500px;
   gap: 24px;
-
   isolation: isolate;
   overflow: hidden;
   max-width: 1400px;
@@ -16,12 +15,10 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-
   background-image: url("/bg.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-
   pointer-events: none;
 }
 
@@ -43,20 +40,42 @@
 
 .subtitle {
   opacity: 50%;
+  font: var(--font-m-regular-relaxed);
 }
 
 .btn {
-  font-weight: 500;
-  line-height: 100%;
-
   padding: 18px 24px;
   background-color: var(--color-accent);
   border-radius: 10px;
   margin-top: 16px;
+  transition: opacity 0.3s;
+
+  &:hover {
+    opacity: 70%;
+  }
 }
 
 .slider {
   width: 100%;
   min-width: 0;
   overflow: hidden;
+}
+
+@media (max-width: 1158px) {
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content {
+    max-width: 700px;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 36px;
+  }
 }

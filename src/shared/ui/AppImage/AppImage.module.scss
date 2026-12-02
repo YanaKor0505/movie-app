@@ -1,6 +1,7 @@
 .wrapper {
   position: relative;
   height: 100%;
+  border-radius: 6px;
 }
 
 .loader {
@@ -21,4 +22,5 @@
   min-height: 100px;
   color: var(--color-white-25);
   background: var(--color-background-placeholder);
+  border-radius: 6px;
 }

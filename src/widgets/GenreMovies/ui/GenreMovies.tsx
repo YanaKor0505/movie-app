@@ -1,5 +1,5 @@
 import { MovieCard } from "@/entities";
-import { CatalogLayout, QueryState } from "@/shared";
+import { capitalizeFirstLetter, CatalogLayout, QueryState } from "@/shared";
 import { useGenrePage } from "../model";
 
 type Props = {
@@ -31,7 +31,7 @@ export const GenreMovies = ({ genreId }: Props) => {
 
   return (
     <CatalogLayout
-      title={genre.name.toUpperCase()}
+      title={capitalizeFirstLetter(genre.name)}
       cursorRef={cursorRef}
       isFetchingNextPage={isFetchingNextPage}
     >

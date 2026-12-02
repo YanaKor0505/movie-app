@@ -70,3 +70,58 @@ s .userName {
   color: var(--color-error);
   font-size: 12px;
 }
+
+@media (max-width: 1000px) {
+  .profile {
+    gap: 0;
+  }
+
+  .userName {
+    display: none;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+
+    svg {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  .iconButton,
+  .loginButton {
+    svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .loginButton {
+    gap: 6px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth {
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+
+    svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .iconButton svg,
+  .loginButton svg {
+    width: 28px;
+    height: 28px;
+  }
+}
