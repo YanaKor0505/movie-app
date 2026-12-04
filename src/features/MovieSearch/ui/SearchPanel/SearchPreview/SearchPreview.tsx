@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { MovieCard, type Movie } from "@/entities";
-import { QueryState } from "@/shared";
+import { CONTENT_VARIANT, QueryState } from "@/shared";
 import styles from "../../MovieSearch.module.scss";
 
 type Props = {
@@ -52,7 +52,7 @@ export const SearchPreview = ({
         <div className={styles.movieGrid}>
           {movies.map((movie) => (
             <MovieCard
-              key={`${"media_type" in movie ? movie.media_type : "movie"}-${movie.id}`}
+              key={`${"media_type" in movie ? movie.media_type : CONTENT_VARIANT.MOVIE}-${movie.id}`}
               movie={movie}
               variant="search"
               onClick={onClose}

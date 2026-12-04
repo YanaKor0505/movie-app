@@ -1,5 +1,10 @@
 import { MovieCard } from "@/entities";
-import { CatalogLayout, QueryState } from "@/shared";
+import {
+  CatalogLayout,
+  CONTENT_VARIANT,
+  MOVIE_CARD_VARIANT,
+  QueryState,
+} from "@/shared";
 import { useFavoriteList } from "../model";
 import { FavoritesEmpty } from "./FavoritesEmpty";
 import styles from "./FavoritesList.module.scss";
@@ -31,9 +36,9 @@ export const FavoriteList = () => {
       {contents.map((content) => (
         <article
           className={styles.card}
-          key={`${content.id}-${"title" in content ? "movie" : "tv"}`}
+          key={`${content.id}-${"title" in content ? CONTENT_VARIANT.MOVIE : CONTENT_VARIANT.TV}`}
         >
-          <MovieCard movie={content} variant="catalog" />
+          <MovieCard movie={content} variant={MOVIE_CARD_VARIANT.CATALOG} />
         </article>
       ))}
     </CatalogLayout>

@@ -6,18 +6,19 @@ import {
   useMovieRatings,
   useSimilarContent,
 } from "@/entities";
+import { CONTENT_VARIANT, type ContentVariant } from "@/shared";
 
 type Props = {
   contentId: number;
-  contentType: "movie" | "tv";
+  contentType: ContentVariant;
 };
 
 export const useContentDetails = ({ contentId, contentType }: Props) => {
   // Основная информация о фильме
   const {
-    data: content,
-    isPending,
     isError,
+    isPending,
+    data: content,
   } = useContentById({
     contentType,
     contentId,
@@ -68,7 +69,7 @@ export const useContentDetails = ({ contentId, contentType }: Props) => {
 
   const { data: movieRatings } = useMovieRatings({
     movieId: contentId,
-    enabled: contentType === "movie",
+    enabled: contentType === CONTENT_VARIANT.MOVIE,
   });
 
   return {

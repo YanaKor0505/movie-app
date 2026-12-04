@@ -1,4 +1,5 @@
 import { moviesApi } from "@/entities";
+import { CONTENT_VARIANT } from "@/shared";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 type Props = {
@@ -15,7 +16,7 @@ export const useMoviesByGenre = ({ genreId }: Props) => {
     isFetchingNextPage,
   } = useInfiniteQuery(
     moviesApi.getContentByGenreInfiniteQueryOptions({
-      contentType: "movie",
+      contentType: CONTENT_VARIANT.MOVIE,
       genreId,
     }),
   );

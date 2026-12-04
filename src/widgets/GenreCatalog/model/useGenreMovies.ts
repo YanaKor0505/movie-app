@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { moviesApi } from "@/entities";
-import { FEATURED_GENRES } from "@/shared";
+import { CONTENT_VARIANT, FEATURED_GENRES } from "@/shared";
 import { useState } from "react";
 
 export const useGenreMovies = () => {
@@ -12,7 +12,7 @@ export const useGenreMovies = () => {
     isError,
   } = useQuery(
     moviesApi.getContentGenresQueryOptions({
-      contentType: "movie",
+      contentType: CONTENT_VARIANT.MOVIE,
     }),
   );
 

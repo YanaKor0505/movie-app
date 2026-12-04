@@ -1,14 +1,17 @@
-import { RouteBuilder } from "@/shared";
+import {
+  RouteBuilder,
+  CONTENT_VARIANT,
+  MOVIE_CARD_VARIANT,
+  type MovieCardVariant,
+  IMAGE_SIZE,
+} from "@/shared";
 import type { Content, TvDetailDto, TvDto } from "../types";
 
 const isTvContent = (content: Content): content is TvDto | TvDetailDto => {
   return "name" in content || "original_name" in content;
 };
 
-export const getMovieCardData = (
-  movie: Content,
-  variant: "slider" | "catalog" | "search",
-) => {
+export const getMovieCardData = (movie: Content, variant: MovieCardVariant) => {
   const { id, poster_path, backdrop_path, vote_average } = movie;
 
   const isTv = isTvContent(movie);
@@ -17,23 +20,28 @@ export const getMovieCardData = (
     ? (movie.name ?? movie.original_name ?? "Без названия")
     : (movie.title ?? movie.original_title ?? "Без названия");
 
-  const isBackdrop = variant === "catalog" && Boolean(backdrop_path);
+  const isBackdrop =
+    variant === MOVIE_CARD_VARIANT.CATALOG && Boolean(backdrop_path);
+
+  const imageSize = isBackdrop ? IMAGE_SIZE.BACKDROP : IMAGE_SIZE.POSTER;
 
   const imagePath =
-    variant === "catalog" ? backdrop_path || poster_path : poster_path;
+    variant === MOVIE_CARD_VARIANT.CATALOG
+      ? backdrop_path || poster_path
+      : poster_path;
 
   const detailPath = isTv
-    ? RouteBuilder.tvDetail(movie.id)
-    : RouteBuilder.movieDetail(movie.id);
+    ? RouteBuilder.tvDetail(id)
+    : RouteBuilder.movieDetail(id);
 
   return {
     id,
     displayTitle,
     imagePath,
-    imageWidth: 500,
-    imageHeight: isBackdrop ? 281 : 750,
+    imageWidth: imageSize.WIDTH,
+    imageHeight: imageSize.HEIGHT,
     voteAverage: vote_average,
-    contentType: isTv ? ("tv" as const) : ("movie" as const),
+    contentType: isTv ? CONTENT_VARIANT.TV : CONTENT_VARIANT.MOVIE,
     detailPath,
   };
 };

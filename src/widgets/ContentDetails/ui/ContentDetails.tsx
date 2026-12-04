@@ -1,5 +1,5 @@
 import { type TvDetailDto } from "@/entities";
-import { QueryState } from "@/shared";
+import { QueryState, type ContentVariant } from "@/shared";
 import { useContentDetails } from "../model";
 import { MovieOverview } from "./MovieOverview";
 import { MovieAdditionalInfo } from "./MovieAdditionalInfo";
@@ -11,7 +11,7 @@ import styles from "./ContentDetails.module.scss";
 
 type Props = {
   contentId: number;
-  contentType: "movie" | "tv";
+  contentType: ContentVariant;
 };
 
 export const ContentDetails = ({ contentId, contentType }: Props) => {

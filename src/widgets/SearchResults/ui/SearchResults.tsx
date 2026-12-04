@@ -1,5 +1,5 @@
 import { MovieCard } from "@/entities";
-import { CatalogLayout, QueryState } from "@/shared";
+import { CatalogLayout, MOVIE_CARD_VARIANT, QueryState } from "@/shared";
 import { useSearchResults } from "../model";
 import styles from "./SearchResults.module.scss";
 
@@ -74,7 +74,7 @@ export const SearchResults = () => {
           <MovieCard
             key={`${movie.media_type}-${movie.id}`}
             movie={movie}
-            variant="catalog"
+            variant={MOVIE_CARD_VARIANT.CATALOG}
           />
         ))
       )}

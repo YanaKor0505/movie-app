@@ -1,5 +1,5 @@
 import { MovieCard } from "@/entities";
-import { CatalogLayout, QueryState } from "@/shared";
+import { CatalogLayout, MOVIE_CARD_VARIANT, QueryState } from "@/shared";
 import { usePopularTv } from "../model";
 
 export const PopularTV = () => {
@@ -21,7 +21,11 @@ export const PopularTV = () => {
       isFetchingNextPage={isFetchingNextPage}
     >
       {tvShows?.map((tvShow) => (
-        <MovieCard key={tvShow.id} movie={tvShow} variant="catalog" />
+        <MovieCard
+          key={tvShow.id}
+          movie={tvShow}
+          variant={MOVIE_CARD_VARIANT.CATALOG}
+        />
       ))}
     </CatalogLayout>
   );

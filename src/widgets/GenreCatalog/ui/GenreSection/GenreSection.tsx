@@ -4,6 +4,7 @@ import {
   RouteBuilder,
   useSliderPagination,
   capitalizeFirstLetter,
+  MOVIE_CARD_VARIANT,
 } from "@/shared";
 import { Link } from "react-router-dom";
 import { useMoviesByGenre } from "../../model";
@@ -62,7 +63,7 @@ export const GenreSection = ({ title, genreId, genres }: Props) => {
             <MovieCard
               key={movie.id}
               movie={movie}
-              variant="catalog"
+              variant={MOVIE_CARD_VARIANT.CATALOG}
               genres={genreNames}
             />
           );

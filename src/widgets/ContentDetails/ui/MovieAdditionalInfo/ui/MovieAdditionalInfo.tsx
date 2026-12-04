@@ -4,12 +4,13 @@ import type {
   MovieRatingsDto,
 } from "@/entities";
 import { useMovieAdditionalInfo } from "../model";
+import type { ContentVariant } from "@/shared";
 import styles from "./MovieAdditionalInfo.module.scss";
 import clsx from "clsx";
 
 type Props = {
   content: ContentDetailDto;
-  contentType: "movie" | "tv";
+  contentType: ContentVariant;
   credits?: ContentCreditsDto;
   ratings?: MovieRatingsDto;
 };

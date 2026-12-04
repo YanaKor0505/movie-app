@@ -1,17 +1,19 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { moviesApi } from "../../api";
+
 import type { MultiSearchContentDto } from "../types";
+import { CONTENT_VARIANT } from "@/shared";
 
 export const useMoviesSearch = ({ query }: { query: string }) => {
   const normalizedQuery = query.trim();
 
   const {
     data,
-    isLoading,
     isError,
+    isLoading,
     hasNextPage,
-    isFetchingNextPage,
     fetchNextPage,
+    isFetchingNextPage,
   } = useInfiniteQuery(
     moviesApi.getSearchMoviesInfiniteQueryOptions({
       query: normalizedQuery,
@@ -21,15 +23,16 @@ export const useMoviesSearch = ({ query }: { query: string }) => {
   const movies =
     data?.filter(
       (item): item is MultiSearchContentDto =>
-        item.media_type === "movie" || item.media_type === "tv",
+        item.media_type === CONTENT_VARIANT.MOVIE ||
+        item.media_type === CONTENT_VARIANT.TV,
     ) ?? [];
 
   return {
     movies,
-    isLoading,
     isError,
+    isLoading,
     hasNextPage,
-    isFetchingNextPage,
     fetchNextPage,
+    isFetchingNextPage,
   };
 };

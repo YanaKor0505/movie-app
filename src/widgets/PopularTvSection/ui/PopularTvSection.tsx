@@ -1,6 +1,11 @@
 import { MovieCard } from "@/entities";
 import { usePopularTvSection } from "../model";
-import { RouteBuilder, Slider, useSliderPagination } from "@/shared";
+import {
+  MOVIE_CARD_VARIANT,
+  RouteBuilder,
+  Slider,
+  useSliderPagination,
+} from "@/shared";
 import { Link } from "react-router-dom";
 import styles from "./PopularTvSection.module.scss";
 
@@ -41,7 +46,9 @@ export const PopularTvSection = () => {
         }}
         spaceBetween={20}
         onSlideChange={handleSlideChange}
-        renderSlide={(tvShow) => <MovieCard movie={tvShow} variant="catalog" />}
+        renderSlide={(tvShow) => (
+          <MovieCard movie={tvShow} variant={MOVIE_CARD_VARIANT.CATALOG} />
+        )}
       />
     </div>
   );

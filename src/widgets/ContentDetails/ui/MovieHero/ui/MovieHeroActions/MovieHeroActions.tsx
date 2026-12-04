@@ -4,6 +4,7 @@ import { FavoriteButton } from "@/features";
 import { useAuth } from "@/app/providers";
 import { TrailerModal } from "./TrailerModal";
 import styles from "./MovieHeroActions.module.scss";
+import { CONTENT_VARIANT } from "@/shared";
 
 type Props = {
   title: string;
@@ -45,7 +46,7 @@ export const MovieHeroActions = ({
         {!isLoading && user && (
           <FavoriteButton
             contentId={content.id}
-            contentType={isMovie ? "movie" : "tv"}
+            contentType={isMovie ? CONTENT_VARIANT.MOVIE : CONTENT_VARIANT.TV}
             className={styles.favoriteButton}
           />
         )}

@@ -1,5 +1,10 @@
 import { MovieCard } from "@/entities";
-import { capitalizeFirstLetter, CatalogLayout, QueryState } from "@/shared";
+import {
+  capitalizeFirstLetter,
+  CatalogLayout,
+  MOVIE_CARD_VARIANT,
+  QueryState,
+} from "@/shared";
 import { useGenrePage } from "../model";
 
 type Props = {
@@ -36,7 +41,11 @@ export const GenreMovies = ({ genreId }: Props) => {
       isFetchingNextPage={isFetchingNextPage}
     >
       {movies?.map((movie) => (
-        <MovieCard key={movie.id} movie={movie} variant="catalog" />
+        <MovieCard
+          key={movie.id}
+          movie={movie}
+          variant={MOVIE_CARD_VARIANT.CATALOG}
+        />
       ))}
     </CatalogLayout>
   );

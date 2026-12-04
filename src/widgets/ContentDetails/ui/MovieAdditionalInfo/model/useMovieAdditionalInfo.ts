@@ -3,11 +3,17 @@ import type {
   ContentDetailDto,
   MovieRatingsDto,
 } from "@/entities";
-import { formatCurrency, formatDate, formatRuntime } from "@/shared";
+import {
+  CONTENT_VARIANT,
+  formatCurrency,
+  formatDate,
+  formatRuntime,
+  type ContentVariant,
+} from "@/shared";
 
 type Props = {
   content: ContentDetailDto;
-  contentType: "movie" | "tv";
+  contentType: ContentVariant;
   credits?: ContentCreditsDto;
   ratings?: MovieRatingsDto;
 };
@@ -18,7 +24,7 @@ export const useMovieAdditionalInfo = ({
   ratings,
   contentType,
 }: Props) => {
-  const isMovie = contentType === "movie";
+  const isMovie = contentType === CONTENT_VARIANT.MOVIE;
   const { vote_average, genres, production_countries } = content;
 
   // Режиссёр

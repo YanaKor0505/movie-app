@@ -1,5 +1,5 @@
 import { moviesApi } from "@/entities";
-import { useInfiniteScroll } from "@/shared";
+import { CONTENT_VARIANT, useInfiniteScroll } from "@/shared";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
 type Props = {
@@ -9,13 +9,13 @@ type Props = {
 export const useGenrePage = ({ genreId }: Props) => {
   const genresQuery = useQuery(
     moviesApi.getContentGenresQueryOptions({
-      contentType: "movie",
+      contentType: CONTENT_VARIANT.MOVIE,
     }),
   );
 
   const moviesQuery = useInfiniteQuery(
     moviesApi.getContentByGenreInfiniteQueryOptions({
-      contentType: "movie",
+      contentType: CONTENT_VARIANT.MOVIE,
       genreId,
     }),
   );

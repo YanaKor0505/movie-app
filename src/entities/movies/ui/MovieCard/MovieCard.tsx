@@ -9,11 +9,12 @@ import { MovieCardImage } from "./MovieCardImage";
 import { MovieCardInfo } from "./MovieCardInfo";
 import { MovieCardSearchInfo } from "./MovieCardSearchInfo";
 import { useAuth } from "@/app/providers";
+import { MOVIE_CARD_VARIANT, type MovieCardVariant } from "@/shared";
 import styles from "./MovieCard.module.scss";
 
 type Props = {
   movie: ContentDto | ContentDetailDto;
-  variant?: "slider" | "catalog" | "search";
+  variant?: MovieCardVariant;
   genres?: string[];
   loading?: "lazy" | "eager";
   onClick?: () => void;
@@ -21,7 +22,7 @@ type Props = {
 
 export const MovieCard = ({
   movie,
-  variant = "slider",
+  variant = MOVIE_CARD_VARIANT.SLIDER,
   genres = [],
   loading = "lazy",
   onClick,
@@ -49,11 +50,11 @@ export const MovieCard = ({
           height={imageHeight}
         />
 
-        {variant === "slider" && (
+        {variant === MOVIE_CARD_VARIANT.SLIDER && (
           <h2 className={styles.titleMovie}>{displayTitle}</h2>
         )}
 
-        {variant === "catalog" && (
+        {variant === MOVIE_CARD_VARIANT.CATALOG && (
           <MovieCardInfo
             title={displayTitle}
             voteAverage={voteAverage}
@@ -62,12 +63,12 @@ export const MovieCard = ({
           />
         )}
 
-        {variant === "search" && (
+        {variant === MOVIE_CARD_VARIANT.SEARCH && (
           <MovieCardSearchInfo title={displayTitle} contentType={contentType} />
         )}
       </Link>
 
-      {variant !== "search" && !isLoading && user && (
+      {variant !== MOVIE_CARD_VARIANT.SEARCH && !isLoading && user && (
         <div className={styles.favoriteButton}>
           <FavoriteButton contentId={id} contentType={contentType} />
         </div>

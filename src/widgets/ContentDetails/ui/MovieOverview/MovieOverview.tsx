@@ -1,13 +1,14 @@
 import type { ContentDetailDto } from "@/entities";
+import { CONTENT_VARIANT, type ContentVariant } from "@/shared";
 import styles from "./MovieOverview.module.scss";
 
 type Props = {
   content: ContentDetailDto;
-  contentType: "movie" | "tv";
+  contentType: ContentVariant;
 };
 
 export const MovieOverview = ({ content, contentType }: Props) => {
-  const isMovie = contentType === "movie";
+  const isMovie = contentType === CONTENT_VARIANT.MOVIE;
 
   return (
     <div className={styles.overview}>

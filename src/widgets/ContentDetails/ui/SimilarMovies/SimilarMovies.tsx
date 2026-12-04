@@ -1,4 +1,4 @@
-import { Slider, useSliderPagination } from "@/shared";
+import { MOVIE_CARD_VARIANT, Slider, useSliderPagination } from "@/shared";
 import { MovieCard, type ContentDto } from "@/entities";
 import styles from "./SimilarMovies.module.scss";
 
@@ -41,7 +41,9 @@ export const SimilarMovies = ({
           760: { slidesPerView: 3 },
           1000: { slidesPerView: 4 },
         }}
-        renderSlide={(item) => <MovieCard movie={item} variant="catalog" />}
+        renderSlide={(item) => (
+          <MovieCard movie={item} variant={MOVIE_CARD_VARIANT.CATALOG} />
+        )}
         onSlideChange={handleSlideChange}
       />
     </div>
